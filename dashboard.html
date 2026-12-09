@@ -16,7 +16,7 @@
                 class="icn menuicn" id="menuicn" alt="menu-icon" />
         </div>
         <div class="searchbar">
-            <input type="text" placeholder="Search" />
+            <input type="text" id="dashboardSearch" placeholder="Search articles or authors..." oninput="filterDashboardArticles()" />
             <div class="searchbtn">
                 <img src="https://media.geeksforgeeks.org/wp-content/uploads/20221210180758/Untitled-design-(28).png"
                     class="icn srchicn" alt="search-icon" />
@@ -49,7 +49,7 @@
                         <a href="articles.html" style="color:inherit; text-decoration:none;">
                         <h3>Articles</h3>
                         </a>
-                        </div>
+                    </div>
 
                     <div class="option3 nav-option ">
                     <img src="https://media.geeksforgeeks.org/wp-content/uploads/20221210183320/5.png"
@@ -57,7 +57,7 @@
                       <a href="report.html" style="color:inherit; text-decoration:none;">
                     <h3>Report</h3>
                       </a>
-                      </div>
+                    </div>
 
                     <div class="nav-option option4">
                         <img src="https://media.geeksforgeeks.org/wp-content/uploads/20221210183321/6.png"
@@ -90,7 +90,7 @@
         </div>
         <div class="main">
             <div class="searchbar2">
-                <input type="text" name="" id="" placeholder="Search" />
+                <input type="text" placeholder="Search" />
                 <div class="searchbtn">
                     <img src="https://media.geeksforgeeks.org/wp-content/uploads/20221210180758/Untitled-design-(28).png"
                         class="icn srchicn" alt="search-button" />
@@ -100,7 +100,7 @@
             <div class="box-container">
                 <div class="box box1">
                     <div class="text">
-                        <h2 class="topic-heading">60.5k</h2>
+                        <h2 class="topic-heading" id="statViews">0</h2>
                         <h2 class="topic">Article Views</h2>
                     </div>
                     <img src="https://media.geeksforgeeks.org/wp-content/uploads/20221210184645/Untitled-design-(31).png" alt="Views" />
@@ -108,7 +108,7 @@
 
                 <div class="box box2">
                     <div class="text">
-                        <h2 class="topic-heading">150</h2>
+                        <h2 class="topic-heading" id="statLikes">0</h2>
                         <h2 class="topic">Likes</h2>
                     </div>
                     <img src="https://media.geeksforgeeks.org/wp-content/uploads/20221210185030/14.png" alt="likes" />
@@ -116,7 +116,7 @@
 
                 <div class="box box3">
                     <div class="text">
-                        <h2 class="topic-heading">320</h2>
+                        <h2 class="topic-heading" id="statComments">0</h2>
                         <h2 class="topic">Comments</h2>
                     </div>
                     <img src="https://media.geeksforgeeks.org/wp-content/uploads/20221210184645/Untitled-design-(32).png" alt="comments" />
@@ -124,7 +124,7 @@
 
                 <div class="box box4">
                     <div class="text">
-                        <h2 class="topic-heading">70</h2>
+                        <h2 class="topic-heading" id="statPublished">0</h2>
                         <h2 class="topic">Published</h2>
                     </div>
                     <img src="https://media.geeksforgeeks.org/wp-content/uploads/20221210185029/13.png" alt="published" />
@@ -133,43 +133,101 @@
 
             <div class="report-container">
                 <div class="report-header">
-                    <h1 class="recent-Articles">Recent Articles</h1>
-                    <button class="view">View All</button>
+                    <h1 class="recent-Articles">Recent Articles (Live AI Feed)</h1>
+                    <a href="articles.html" style="text-decoration:none;"><button class="view">View All</button></a>
                 </div>
 
                 <div class="report-body">
                     <div class="report-topic-heading">
-                        <h3 class="t-op">Article</h3>
+                        <h3 class="t-op">Article & Author</h3>
                         <h3 class="t-op">Views</h3>
                         <h3 class="t-op">Comments</h3>
                         <h3 class="t-op">Status</h3>
                     </div>
 
-                    <div class="items">
+                    <div class="items" id="dashboardArticlesList">
                         <div class="item1">
-                            <h3 class="t-op-nextlvl">Article 73</h3>
-                            <h3 class="t-op-nextlvl">2.9k</h3>
-                            <h3 class="t-op-nextlvl">210</h3>
-                            <h3 class="t-op-nextlvl label-tag">Published</h3>
+                            <h3 class="t-op-nextlvl">Syncing live articles...</h3>
                         </div>
-                        <div class="item1">
-                            <h3 class="t-op-nextlvl">Article 72</h3>
-                            <h3 class="t-op-nextlvl">1.5k</h3>
-                            <h3 class="t-op-nextlvl">360</h3>
-                            <h3 class="t-op-nextlvl label-tag">Published</h3>
-                        </div>
-                        <div class="item1">
-                            <h3 class="t-op-nextlvl">Article 71</h3>
-                            <h3 class="t-op-nextlvl">1.1k</h3>
-                            <h3 class="t-op-nextlvl">150</h3>
-                            <h3 class="t-op-nextlvl label-tag">Published</h3>
-                        </div>
-                        <div class="item1">
-                            <h3 class="t-op-nextlvl">Article 70</h3>
-                            <h3 class="t-op-nextlvl">1.2k</h3>
-                            <h3 class="t-op-nextlvl">420</h3>
-                            <h3 class="t-op-nextlvl label-tag">Published</h3>
-                        </div>
-                        <div class="item1">
-                            <h3 class="t-op-nextlvl">Article 69</h3>
-                            <h3 class="t-op-nextlvl
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        const API = "http://localhost:5000";
+        let allArticles = [];
+
+        auth.onAuthStateChanged(user => {
+            if (user) {
+                loadDashboardData();
+                setInterval(loadDashboardData, 15000);
+            } else {
+                window.location.href = "login.html";
+            }
+        });
+
+        async function loadDashboardData() {
+            try {
+                const [statsRes, articlesRes] = await Promise.all([
+                    fetch(`${API}/api/stats`),
+                    fetch(`${API}/api/articles`)
+                ]);
+
+                if (statsRes.ok) {
+                    const stats = await statsRes.json();
+                    document.getElementById("statViews").textContent = stats.views;
+                    document.getElementById("statLikes").textContent = stats.likes;
+                    document.getElementById("statComments").textContent = stats.comments;
+                    document.getElementById("statPublished").textContent = stats.published;
+                }
+
+                if (articlesRes.ok) {
+                    allArticles = await articlesRes.json();
+                    renderDashboardArticles(allArticles);
+                }
+            } catch (err) {
+                console.error("Backend sync error:", err);
+            }
+        }
+
+        function renderDashboardArticles(list) {
+            const container = document.getElementById("dashboardArticlesList");
+            if (!list || list.length === 0) {
+                container.innerHTML = `
+                    <div class="item1">
+                        <h3 class="t-op-nextlvl">Waiting for AI auto-sync to fetch articles...</h3>
+                    </div>`;
+                return;
+            }
+            container.innerHTML = list.slice(0, 8).map(a => `
+                <div class="item1">
+                    <h3 class="t-op-nextlvl">
+                        ${escapeHtml(a.title)}
+                        <span style="display:block; font-size:11px; color:#4b49ac; font-weight:500;">✍️ Author: ${escapeHtml(a.author)}</span>
+                    </h3>
+                    <h3 class="t-op-nextlvl">${a.views}</h3>
+                    <h3 class="t-op-nextlvl">${a.comments}</h3>
+                    <h3 class="t-op-nextlvl label-tag">${escapeHtml(a.status)}</h3>
+                </div>
+            `).join('');
+        }
+
+        function filterDashboardArticles() {
+            const q = document.getElementById("dashboardSearch").value.toLowerCase();
+            const filtered = allArticles.filter(a =>
+                a.title.toLowerCase().includes(q) || a.author.toLowerCase().includes(q)
+            );
+            renderDashboardArticles(filtered);
+        }
+
+        function escapeHtml(str) {
+            return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+        }
+    </script>
+</body>
+</html>
