@@ -1,26 +1,21 @@
-# AI-DASH-GEN
+# AIDashGen
 
-An AI-driven portfolio dashboard generator that dynamically syncs user engagement metrics (views, likes, comments) and manages articles using a Python (Flask) backend, SQLite, dashboard, chart.js, docker, database, and Firebase Authentication.
+A full-stack portfolio dashboard for content creators and professionals. Users register and log in, view engagement analytics and manage their published articles through one web interface.
 
+## Features
+- Secure Authentication: Firebase Authentication for signup and sign-in
+- Dynamic Analytics Dashboard: total views, likes, comments and publication counts
+- Dynamic Article Management: publish new articles and view updated listings from the database
+- Python Backend: Flask API for data routing, query parameters and user state handling
+- Persistent SQLite Storage: auto-initialized user_stats and articles tables
+- Responsive UI: custom CSS grid and flexbox layout for desktop and mobile
 
-## 🚀 About the Project
-**AIDashGen** is a full-stack portfolio dashboard application designed for content creators and professionals. It allows users to securely register and log in, view live engagement analytics, and dynamically manage their published articles through a centralized web interface. 
+## Tech Stack
+- Frontend: HTML5, CSS3, JavaScript (ES6, Fetch API), Chart.js
+- Backend: Python 3, Flask, Flask-CORS
+- Database: SQLite3
+- Authentication: Firebase (Compat Web SDK v10)
 
-## 🔑 Key Features
-* **Secure Authentication:** Integrated **Firebase Authentication** providing reliable, real-time user signup and sign-in functionality.
-* **Dynamic Analytics Dashboard:** Displays key portfolio performance metrics including total views, likes, comments, and publication counts.
-* **Dynamic Article Management:** Enables users to publish new articles and instantly view updated listings pulled directly from the database.
-* **Robust Python Backend:** Built with a lightweight **Flask API** handling data routing, query parameters, and user state handling without cross-origin blocks (**CORS** enabled).
-* **Persistent SQLite Storage:** Implements a relational database with auto-initialization schemas (`user_stats` and `articles` tables) to safely store user information.
-* **Responsive UI:** Features a sleek, modern front-end layout utilizing custom CSS grids and flexible box properties optimized for both desktop and mobile viewports.
-
-## 🛠️ Tech Stack Used
-* **Frontend:** HTML5, CSS3, JavaScript (ES6, Fetch API)
-* **Backend:** Python 3, Flask, Flask-CORS
-* **Database:** SQLite3
-* **Authentication:** Firebase (Compat Web SDK v10)
-
-## 📦 DevOps & Automation Architecture
-To bridge the gap between development and production environments, this project integrates modern infrastructure practices:
-* **Containerization:** A custom multi-layer `Dockerfile` packages the Flask backend, HTML front-end dependencies, and the SQLite schema. This guarantees the dashboard environment runs identically on any server machine, solving the "works on my machine" barrier.
-* **CI/CD Automation Pipeline:** Equipped with a GitHub Actions workflow (`main.yml`) that triggers automatically on every code change. The pipeline autonomously handles environment preparation, verifies package versions via `requirements.txt`, and validates Docker build sanity before production deployment.
+## DevOps and Automation
+- Containerization: a multi-layer Dockerfile packages the Flask backend, front-end files and SQLite schema
+- CI/CD: a GitHub Actions workflow (main.yml) runs on every code change, installs requirements.txt and validates the Docker build
