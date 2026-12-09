@@ -1,10 +1,9 @@
-Article 
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Articles - AIDashGen</title>
+    <title>Articles - AIDashGen</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/responsive.css">
     <style>
@@ -20,13 +19,12 @@ Article
         }
         hr { margin: 20px 0; border: 0; border-top: 1px solid #eee; }
 
-        /* Add Article Form */
         .add-form {
             background: #f3f0ff; padding: 25px;
             border-radius: 15px; margin-bottom: 30px;
         }
-        .add-form h3 { color: #4b49ac; margin-bottom: 15px; }
-        .input-row { display: flex; gap: 10px; flex-wrap: wrap; }
+        .add-form h3 { color: #4b49ac; margin-bottom: 12px; }
+        .input-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
         .input-row input {
             flex: 1; min-width: 200px; padding: 12px 16px;
             border: 2px solid #ddd; border-radius: 10px;
@@ -40,15 +38,21 @@ Article
             font-weight: 600; transition: background 0.2s; white-space: nowrap;
         }
         .btn-publish:hover { background: #0c007d; }
+        .btn-ai {
+            padding: 12px 20px; background: white; color: #4b49ac;
+            border: 2px solid #4b49ac; border-radius: 10px; font-size: 15px;
+            font-family: "Poppins", sans-serif; cursor: pointer;
+            font-weight: 600; transition: all 0.2s; white-space: nowrap;
+        }
+        .btn-ai:hover { background: #4b49ac; color: white; }
 
-        /* Articles List */
         #articlesList { margin-top: 10px; }
         .article-item {
             display: flex; align-items: center; justify-content: space-between;
             padding: 16px 20px; background: #f8f9fa;
             border-radius: 12px; margin-bottom: 12px;
             border-left: 4px solid #4b49ac;
-            animation: slideIn 0.3s ease;
+            animation: slideIn 0.3s ease; gap: 15px;
         }
         @keyframes slideIn {
             from { opacity: 0; transform: translateY(-10px); }
@@ -56,12 +60,23 @@ Article
         }
         .article-info { flex: 1; }
         .article-title { font-weight: 600; color: #333; font-size: 15px; margin-bottom: 4px; }
-        .article-meta { font-size: 12px; color: #999; }
-        .article-actions { display: flex; gap: 8px; }
+        .article-title a { color: #333; text-decoration: none; }
+        .article-title a:hover { color: #4b49ac; text-decoration: underline; }
+        .article-summary { font-size: 13px; color: #555; margin-bottom: 6px; }
+        .article-meta { font-size: 12px; color: #888; }
+        .author-pill {
+            display: inline-block; background: #e8e7ff; color: #4b49ac;
+            padding: 2px 10px; border-radius: 12px; font-weight: 600; margin-right: 6px;
+        }
+        .platform-pill {
+            display: inline-block; background: #eef7ff; color: #2b7de9;
+            padding: 2px 8px; border-radius: 10px; font-weight: 600; margin-right: 6px;
+        }
+        .article-actions { display: flex; gap: 8px; align-items: center; }
         .badge-status {
             padding: 4px 12px; border-radius: 20px;
             font-size: 12px; font-weight: 600;
-            background: #e3f9e5; color: #27ae60;
+            background: #e3f9e5; color: #27ae60; white-space: nowrap;
         }
         .btn-delete {
             padding: 8px 16px; background: white; color: #ff4444;
@@ -70,48 +85,47 @@ Article
             cursor: pointer; font-weight: 600; transition: all 0.2s;
         }
         .btn-delete:hover { background: #ff4444; color: white; }
-
-        /* Empty state */
-        .empty-state {
-            text-align: center; padding: 50px 20px; color: #bbb;
+        .owner-lock {
+            font-size: 12px; color: #888; padding: 6px 10px;
+            background: #eee; border-radius: 8px; white-space: nowrap;
         }
+        .empty-state { text-align: center; padding: 50px 20px; color: #bbb; }
         .empty-state .icon { font-size: 48px; margin-bottom: 15px; }
-        .empty-state p { font-size: 15px; }
-
-        /* Toast */
         #toast {
             position: fixed; bottom: 30px; right: 30px;
             background: #4b49ac; color: white;
             padding: 12px 24px; border-radius: 10px;
             font-size: 14px; font-weight: 600;
             display: none; z-index: 1000;
-            animation: fadeIn 0.3s ease;
         }
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
     </style>
 </head>
 <body>
 
 <div class="articles-container">
     <a href="dashboard.html" class="back-link">← Back to Dashboard</a>
-    <h1>📝 My Articles</h1>
-    <p style="color:#999; margin-bottom:20px;">Publish and manage your articles</p>
+    <h1>📝 Live Articles Feed</h1>
+    <p style="color:#999; margin-bottom:20px;">AI automatically captures newly published online articles & authors in real time</p>
     <hr>
 
-    <!-- Add Article Form -->
     <div class="add-form">
-        <h3>✏️ Add New Article</h3>
+        <h3>🤖 Sync Topic / RSS Feed Instantly (Or Wait for Auto-Sync)</h3>
         <div class="input-row">
+            <input type="text" id="aiTopicInput" placeholder="Enter topic (e.g., python, ai, docker) or paste any blog RSS URL..." />
+            <button class="btn-ai" onclick="autoIngestArticles()">✨ Sync Now</button>
+        </div>
+
+        <h3 style="margin-top:15px;">✏️ Or Publish Your Own Article</h3>
+        <div class="input-row" style="margin-bottom:0;">
             <input type="text" id="articleTitle" placeholder="Enter article title..." />
             <button class="btn-publish" onclick="addArticle()">🚀 Publish</button>
         </div>
     </div>
 
-    <!-- Articles List -->
     <div id="articlesList">
         <div class="empty-state">
-            <div class="icon">📭</div>
-            <p>No articles yet. Publish your first one above!</p>
+            <div class="icon">⏳</div>
+            <p>Loading live articles from AI feed...</p>
         </div>
     </div>
 </div>
@@ -129,14 +143,39 @@ Article
         if (user) {
             currentUser = user;
             loadArticles();
+            setInterval(loadArticles, 15000);
         } else {
             window.location.href = "login.html";
         }
     });
 
+    async function autoIngestArticles() {
+        const val = document.getElementById("aiTopicInput").value.trim();
+        const isUrl = val.startsWith("http://") || val.startsWith("https://");
+        const payload = isUrl
+            ? { email: currentUser.email, rss_url: val }
+            : { email: currentUser.email, topic: val || "ai" };
+
+        showToast("🤖 AI scanning external articles & authors...", "#4b49ac");
+        try {
+            const res = await fetch(`${API}/api/ai-auto-ingest`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+            if (res.ok) {
+                showToast(`🎉 ${data.message}`, "#27ae60");
+                loadArticles();
+            }
+        } catch (err) {
+            showToast("⚠️ Server not reachable!", "#ff4444");
+        }
+    }
+
     async function loadArticles() {
         try {
-            const res = await fetch(`${API}/api/articles?email=${currentUser.email}`);
+            const res = await fetch(`${API}/api/articles`);
             const articles = await res.json();
             renderArticles(articles);
         } catch (err) {
@@ -151,22 +190,36 @@ Article
             container.innerHTML = `
                 <div class="empty-state">
                     <div class="icon">📭</div>
-                    <p>No articles yet. Publish your first one above!</p>
+                    <p>No articles yet. AI auto-sync will populate them shortly!</p>
                 </div>`;
             return;
         }
-        container.innerHTML = articles.map((a, index) => `
-            <div class="article-item" id="article-${index}">
+        container.innerHTML = articles.map(a => {
+            const isOwner = currentUser && a.owner_email === currentUser.email;
+            const titleHtml = a.source_url
+                ? `<a href="${escapeHtml(a.source_url)}" target="_blank">${escapeHtml(a.title)} ↗</a>`
+                : escapeHtml(a.title);
+            const actionBtn = isOwner
+                ? `<button class="btn-delete" onclick="deleteArticle(${a.id}, '${escapeHtml(a.title)}')">🗑️ Delete</button>`
+                : `<span class="owner-lock">🤖 AI Auto-Feed</span>`;
+
+            return `
+            <div class="article-item">
                 <div class="article-info">
-                    <div class="article-title">${escapeHtml(a.title)}</div>
-                    <div class="article-meta">👁️ ${a.views} views &nbsp;|&nbsp; 💬 ${a.comments} comments</div>
+                    <div class="article-title">${titleHtml}</div>
+                    ${a.summary ? `<div class="article-summary">${escapeHtml(a.summary)}</div>` : ''}
+                    <div class="article-meta">
+                        <span class="author-pill">✍️ Author: ${escapeHtml(a.author)}</span>
+                        <span class="platform-pill">🌐 ${escapeHtml(a.source_platform)}</span>
+                        👁️ ${a.views} &nbsp;|&nbsp; 💬 ${a.comments}
+                    </div>
                 </div>
                 <div class="article-actions">
-                    <span class="badge-status">✅ ${a.status}</span>
-                    <button class="btn-delete" onclick="deleteArticle('${escapeHtml(a.title)}', ${index})">🗑️ Delete</button>
+                    <span class="badge-status">✅ ${escapeHtml(a.status)}</span>
+                    ${actionBtn}
                 </div>
-            </div>
-        `).join('');
+            </div>`;
+        }).join('');
     }
 
     async function addArticle() {
@@ -176,11 +229,12 @@ Article
             showToast("⚠️ Please enter a title!", "#f39c12");
             return;
         }
+        const authorName = currentUser.email.split('@')[0].replace(/[._]/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
         try {
             const res = await fetch(`${API}/api/articles`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ email: currentUser.email, title })
+                body: JSON.stringify({ email: currentUser.email, author: authorName, title })
             });
             if (res.ok) {
                 titleInput.value = "";
@@ -192,13 +246,13 @@ Article
         }
     }
 
-    async function deleteArticle(title, index) {
-        if (!confirm(`Delete "${title}"? This cannot be undone.`)) return;
+    async function deleteArticle(id, title) {
+        if (!confirm(`Delete "${title}"?`)) return;
         try {
             const res = await fetch(`${API}/api/articles`, {
                 method: "DELETE",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ email: currentUser.email, title })
+                body: JSON.stringify({ id, email: currentUser.email })
             });
             if (res.ok) {
                 showToast("🗑️ Article deleted!");
@@ -218,7 +272,7 @@ Article
     }
 
     function escapeHtml(str) {
-        return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+        return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
     }
 </script>
 </body>
